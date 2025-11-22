@@ -1,8 +1,7 @@
-# En config/settings.py - REEMPLAZAR la configuración actual
+# config/settings.py - REEMPLAZA la configuración de base de datos
 import os
 from pathlib import Path
 from decouple import config
-import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -10,7 +9,7 @@ SECRET_KEY = config('SECRET_KEY', default='clave-secreta-temporal')
 DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = [
-    'tuusuario.pythonanywhere.com',
+    'desarrolladortechnology.pythonanywhere.com',
     'localhost',
     '127.0.0.1',
 ]
@@ -45,14 +44,23 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# Database - CONFIGURACIÓN PARA POSTGRESQL
+# DATABASE CONFIGURATION FOR MYSQL
 DATABASES = {
-    'default': dj_database_url.config(
-        default=config('DATABASE_URL', default='sqlite:///db.sqlite3')
-    )
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'desarrolladortechnology$cultura_metense',
+        'USER': 'desarrolladortec',
+        'PASSWORD': config('DB_PASSWORD', default=''),
+        'HOST': 'desarrolladortechnology.mysql.pythonanywhere-services.com',
+        'PORT': '3306',
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            'charset': 'utf8mb4',
+        },
+    }
 }
 
-# Static files (CSS, JavaScript, Images)
+# Resto de configuraciones permanecen igual...
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
@@ -61,7 +69,6 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Resto de configuraciones permanecen igual...
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
